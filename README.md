@@ -47,7 +47,7 @@ To suppress default Windows 10/11 popup banners while letting MakoWin display th
 | **Toggle Do Not Disturb** | `Win + Shift + D` or left-click tray icon |
 | **Tray menu (DND / Clear / Quit)** | Right-click MakoWin system tray icon |
 
-## Building the Installer from Source
+## Building the Installer from Source (Soon)
 
 Compile `MakoWinSetup.exe` on any Windows 10/11 machine using the built-in .NET Framework C# compiler (no Visual Studio required):
 
