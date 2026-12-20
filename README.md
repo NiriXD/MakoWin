@@ -1,6 +1,8 @@
 # MakoWin
 
-![Stars](https://img.shields.iogithub/stars/NiriXD/MakoWin?style=flat-square&color=949BB8&labelColor=22232B) ![Commit](https://img.shields.iogithub/last-commit/NiriXD/MakoWin?style=flat-square&color=949BB8&labelColor=22232B) ![OS](https://img.shields.iobadge/OS-Win10%2F11-22232B?style=flat-square)
+[Stars](https://img.shields.iogithub/stars/NiriXD/MakoWin?style=flat-square&color=949BB8&labelColor=22232B
+) ![Commit](https://img.shields.iogithub/last-commit/NiriXD/MakoWin?style=flat-square&color=949BB8&labelColor=22232B)
+![OS](https://img.shields.iobadge/OS-Win10%2F11-22232B?style=flat-square)
 
 Lightweight Wayland **Mako**-inspired notification daemon for Windows built with native PowerShell, WPF, and WinRT.
 
