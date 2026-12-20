@@ -1,5 +1,14 @@
 # MakoWin
 
+<p>
+  <img src="https://shields.io" alt="Platform">
+  <img src="https://shields.io" alt="PowerShell">
+  <img src="https://shields.io" alt="UI">
+  <img src="https://shields.io" alt="RAM">
+  <img src="https://shields.io" alt="FPS">
+  <img src="https://shields.io" alt="License">
+</p>
+
 A lightweight, Wayland **Mako**-inspired notification daemon for Windows 10/11 built with native PowerShell, WPF, and WinRT APIs. It replaces stock Windows toast banners with sleek, rounded charcoal cards featuring a vsync-locked countdown bar, hover-to-pause behavior, and a global Do Not Disturb hotkey.
 
 ## Features
