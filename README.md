@@ -1,71 +1,35 @@
 # MakoWin
 
-<p>
-  <img src="https://shields.io" alt="Platform">
-  <img src="https://shields.io" alt="PowerShell">
-  <img src="https://shields.io" alt="UI">
-  <img src="https://shields.io" alt="RAM">
-  <img src="https://shields.io" alt="FPS">
-  <img src="https://shields.io" alt="License">
-</p>
+![Stars](https://shields.iogithub/stars/NiriXD/MakoWin?style=flat-square&color=949BB8&labelColor=22232B) ![Commit](https://shields.iogithub/last-commit/NiriXD/MakoWin?style=flat-square&color=949BB8&labelColor=22232B) ![OS](https://shields.iobadge/OS-Win10%2F11-22232B?style=flat-square)
 
-A lightweight, Wayland **Mako**-inspired notification daemon for Windows 10/11 built with native PowerShell, WPF, and WinRT APIs. It replaces stock Windows toast banners with sleek, rounded charcoal cards featuring a vsync-locked countdown bar, hover-to-pause behavior, and a global Do Not Disturb hotkey.
+Lightweight Wayland **Mako**-inspired notification daemon for Windows built with native PowerShell, WPF, and WinRT.
 
 ## Features
-
-- **Native WinRT Listener:** Captures real-time Windows notifications directly via `UserNotificationListener` with near-zero idle CPU usage and ~25 MB RAM footprint.
-- **60 FPS Vsync-Locked Animations:** Uses GPU-accelerated `TranslateTransform` and `ScaleTransform` rendering via `CompositionTarget.Rendering` for smooth slide-in/out transitions and zero layout thrashing.
-- **Hover-to-Pause Countdown:** Hovering your cursor over a notification freezes its 5-second progress bar and highlights the card border; moving away resumes the exact remaining time.
-- **Intuitive Mouse & Keyboard Controls:**
-  - **Left-click** a card to dismiss it smoothly.
-  - **Right-click** any card to clear the entire notification stack.
-  - **`Win + Shift + D`** (or left-click the system tray icon) to toggle **Do Not Disturb**.
-- **Click-Through Overlay:** Auto-sizes vertically to active cards and hides from `Alt + Tab` (`WS_EX_TOOLWINDOW`), never blocking clicks on the desktop or windows underneath.
-- **CLI Web Installer (`MakoWinSetup.exe`):** Self-contained C# installer with live download speed (`KB/s`–`MB/s`), byte counters, ETA, custom icon generation, Start Menu & Desktop shortcuts, and silent startup registration.
+- **Native WinRT Listener:** Captures real-time Windows notifications (~25 MB RAM).
+- **60 FPS Vsync Animations:** GPU-accelerated slide-in/out and countdown progress bar.
+- **Hover-to-Pause:** Freezing the timer on hover and resuming when your mouse leaves.
+- **Do Not Disturb:** Global `Win + Shift + D` hotkey and system tray toggle.
 
 ## Installation
+1. Run `.\MakoWinSetup.exe` to download the latest build, create Desktop/Start Menu shortcuts, and enable autostart.
+2. Open **Settings -> System -> Focus assist** and set it to **Alarms only** to hide stock Windows banners.
 
-### Option 1: CLI Web Installer (Recommended)
-1. Download or build `MakoWinSetup.exe` using `BuildInstaller.ps1`.
-2. Run `MakoWinSetup.exe` (optionally pass a custom raw GitHub URL as an argument):
-   ```powershell
-   .\MakoWinSetup.exe
-   ```
-3. The installer automatically places files in `%LocalAppData%\MakoWin\`, creates **Desktop** and **Start Menu** shortcuts, registers a silent `StartMako.vbs` autostart hook in `shell:startup`, and starts the daemon.
+### Manual Run
+powershell
+Start-Process powershell.exe -ArgumentList "-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File "$PWD\makowin.ps1""
 
-### Option 2: Manual Run
-1. Ensure Windows notification access is enabled under **Settings -> Privacy -> Notifications**.
-2. Launch `makowin.ps1` silently in the background:
-   ```powershell
-   Start-Process powershell.exe -ArgumentList "-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$PWD\makowin.ps1`""
-   ```
 
-## Hiding Stock Windows Banners
+## Controls
+- **Hover:** Pause countdown timer
+- **Left-click:** Dismiss single card
+- **Right-click:** Clear all cards
+- **Win + Shift + D:** Toggle Do Not Disturb
 
-To suppress default Windows 10/11 popup banners while letting MakoWin display them:
-1. Open **Action Center** (`Win + A`) or **Settings -> System -> Focus assist**.
-2. Set **Focus assist** to **Alarms only**.
-
-## Controls & Shortcuts
-
-| Action | Trigger |
-| :--- | :--- |
-| **Pause countdown** | Hover mouse over notification |
-| **Dismiss single card** | Left-click notification |
-| **Dismiss all cards** | Right-click any notification |
-| **Toggle Do Not Disturb** | `Win + Shift + D` or left-click tray icon |
-| **Tray menu (DND / Clear / Quit)** | Right-click MakoWin system tray icon |
-
-## Building the Installer from Source (Soon)
-
-Compile `MakoWinSetup.exe` on any Windows 10/11 machine using the built-in .NET Framework C# compiler (no Visual Studio required):
-
-```powershell
+## Building from Source
+powershell
 .\BuildInstaller.ps1
-```
 
-## Requirements
 
-- Windows 10 (build 1803+) or Windows 11
-- PowerShell 5.1+
-- Windows **Notifications** access enabled for desktop apps
+## Uninstallation
+1. Right-click the **MakoWin** tray icon and click **Quit MakoWin**.
+2. Delete `%LocalAppData%\MakoWin`, `shell:startup\StartMako.vbs`, and the Desktop/Start Menu shortcuts.
